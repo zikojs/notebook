@@ -169,13 +169,13 @@ catalogs:
       version: 6.2.5
     '@zikojs/console':
       specifier: latest
-      version: 0.9.3
+      version: 0.9.4
     sucrase:
       specifier: latest
       version: 3.35.1
     ziko:
       specifier: latest
-      version: 2.0.0-rc.12
+      version: 2.0.0-rc.13
 
 importers:
 
@@ -191,8 +191,8 @@ importers:
         specifier: ^3.35.1
         version: 3.35.1
       ziko:
-        specifier: 2.0.0-rc.12
-        version: 2.0.0-rc.12
+        specifier: 2.0.0-rc.13
+        version: 2.0.0-rc.13
 
   demos/astro:
     dependencies:
@@ -213,7 +213,7 @@ importers:
         version: 7.4.7(@types/node@24.19.2)(yaml@2.9.1)
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.12
+        version: 2.0.0-rc.13
 
   demos/starlight:
     dependencies:
@@ -283,7 +283,7 @@ importers:
         version: link:../../notebook
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.12
+        version: 2.0.0-rc.13
 
   packages/notebook:
     dependencies:
@@ -310,10 +310,10 @@ importers:
         version: 6.43.15
       '@zikojs/console':
         specifier: 'catalog:'
-        version: 0.9.3
+        version: 0.9.4
       '@zikojs/lucide':
-        specifier: ^0.2.2
-        version: 0.2.2
+        specifier: ^1.1.0
+        version: 1.1.0
       acorn:
         specifier: ^8.18.0
         version: 8.19.0
@@ -334,7 +334,7 @@ importers:
         version: 1.6.2
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.12
+        version: 2.0.0-rc.13
 
   packages/resolvers/astro:
     dependencies:
@@ -343,13 +343,13 @@ importers:
         version: link:../vite
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.12
+        version: 2.0.0-rc.13
 
   packages/resolvers/vite:
     dependencies:
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.12
+        version: 2.0.0-rc.13
 
   packages/runtimes/preact:
     dependencies:
@@ -385,7 +385,7 @@ importers:
         version: 5.57.3
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.12
+        version: 2.0.0-rc.13
 
 packages:
 
@@ -1461,14 +1461,14 @@ packages:
   '@zikojs/console@0.9.3':
     resolution: {integrity: sha512-msa7cE+sRlopK8dHpwLPODpyPHQZRTkkIUd4jWBaBvTp1En4tbvivc/ruSAz0v2TUpvu3Ueh5eLIufMhd/ssrw==}
 
+  '@zikojs/console@0.9.4':
+    resolution: {integrity: sha512-I1TPOAqnZHikgO54+NscR0iF0HQDwAKWQzlGm8oeGuOttyfZiPdi9GWirmas9yD/Jjs/I4BhmawLJTV1RQ0jAQ==}
+
   '@zikojs/express@0.1.1':
     resolution: {integrity: sha512-zPNO9O/9eQ08nshTftH5ajU0aDg9sf+qma3m0bbNq/XzO4tuLukxHn5r7sgRyXfmdHcjKy0soB7IbbZosrZMAw==}
 
   '@zikojs/http@0.1.1':
     resolution: {integrity: sha512-lIEIb7NTu34PWVKc38H1L1tKKiAq5VJECfrt0YGTG0z/xo0XpcDamJyaXV0sN4q6MsmN+AaqecMzw9UOxq9k5Q==}
-
-  '@zikojs/lucide@0.2.2':
-    resolution: {integrity: sha512-Jy9N3LQqALKORrTX7h33/IQLl52nPVI+93/7m/CzhUZI3Bd5azTEAmWHmWehDXR11BGagG7sxLRDV53K4SlAzw==}
 
   '@zikojs/lucide@1.1.0':
     resolution: {integrity: sha512-WXTTvJ5AatR1GCYsolQEkrZWYbg2udA3TlWWT8eTaKBNzJec/jgm1k+LrX1vDShfKKWKFMfmJ/PjYIXecP+Kpw==}
@@ -3284,6 +3284,12 @@ packages:
   ziko@2.0.0-rc.12:
     resolution: {integrity: sha512-gFM+Mfj7VM/eCDl2oM+4pzVbs0p73FypZ5ihXmSP7ULjWqwHX9EvJQ4zfUB6pW6EDP3qLbMPUGGoo7egw8ew/w==}
 
+  ziko@2.0.0-rc.12.1:
+    resolution: {integrity: sha512-ajzh3RXraZIqRcQpyc3QX0VCHhg+ntSxHs666AXpP2GwGVGFkAB+q4l6bF5wPRexR9sNDh3c9hC6/b9pa+oBwQ==}
+
+  ziko@2.0.0-rc.13:
+    resolution: {integrity: sha512-IZZdA7pEh2k16GAq215+olARRSHPuPdPBVQkT9a66uKFeMbXmc+cGXYZf0de+v4pdVzEVJ+zKjcsCg09OzyedQ==}
+
   zimmerframe@1.1.5:
     resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
 
@@ -4326,7 +4332,11 @@ snapshots:
 
   '@zikojs/console@0.9.3':
     dependencies:
-      ziko: 2.0.0-rc.12
+      ziko: 2.0.0-rc.12.1
+
+  '@zikojs/console@0.9.4':
+    dependencies:
+      ziko: 2.0.0-rc.13
 
   '@zikojs/express@0.1.1':
     dependencies:
@@ -4338,11 +4348,6 @@ snapshots:
   '@zikojs/http@0.1.1':
     dependencies:
       ziko: 2.0.0-rc.12
-
-  '@zikojs/lucide@0.2.2':
-    dependencies:
-      lucide: 1.70.0
-      ziko: 1.10.0
 
   '@zikojs/lucide@1.1.0':
     dependencies:
@@ -6514,6 +6519,10 @@ snapshots:
   ziko@1.10.0: {}
 
   ziko@2.0.0-rc.12: {}
+
+  ziko@2.0.0-rc.12.1: {}
+
+  ziko@2.0.0-rc.13: {}
 
   zimmerframe@1.1.5: {}
 
