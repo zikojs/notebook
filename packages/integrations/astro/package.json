@@ -1,7 +1,7 @@
 {
   "name": "@zikojs/astro-notebook",
-  "version": "0.6.7",
-  "description": "",
+  "version": "0.6.8",
+  "description": "zikojs notebook astro integration",
   "main": "src/index.ts",
   "publishConfig": {
     "access": "public"
@@ -12,7 +12,8 @@
   "keywords": [
     "zikojs",
     "runtime",
-    "preact"
+    "astro-component",
+    "ui"
   ],
   "author": "zakaria elalaoui",
   "license": "MIT",

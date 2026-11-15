@@ -1,7 +1,7 @@
 {
   "name": "@zikojs/notebook-astro-resolver",
-  "version": "0.1.7",
-  "description": "",
+  "version": "0.1.8",
+  "description": "zikojs notebook astro resolver",
   "main": "src/index.js",
   "publishConfig": {
     "access": "public"
@@ -12,7 +12,9 @@
   "keywords": [
     "zikojs",
     "resolver",
-    "astro"
+    "astro-integration",
+    "astro-component",
+    "astro-adapter"
   ],
   "author": "zakaria elalaoui",
   "license": "MIT",
