@@ -1,5 +1,5 @@
-@import '@zikojs/console/style';
-@import url('./components/index.css');
+/* @import '@zikojs/console/style.css'; */
+@import './components/index.css';
 
 .ziko-notebook {
   --primary: #0284c7;
