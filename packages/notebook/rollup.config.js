@@ -6,18 +6,24 @@ import postcss from 'rollup-plugin-postcss';
 
 const input = 'src/index.js';
 
+const css = postcss({
+  extract: 'style.css',
+  minimize: true,
+  sourceMap: true,
+  extensions: ['.css'],
+  modules: false
+});
+
 const plugins = [
-  resolve({ browser: true }),
+  resolve({
+    browser: true,
+    extensions: ['.mjs', '.js', '.json', '.css']
+  }),
   commonjs(),
-  postcss({
-    extract: 'style.css',
-    minimize: true,
-    sourceMap: true
-  })
+  css
 ];
 
 export default [
-  // ESM
   {
     input,
     output: {
@@ -27,8 +33,6 @@ export default [
     },
     plugins
   },
-
-  // CommonJS
   {
     input,
     output: {
@@ -39,20 +43,16 @@ export default [
     },
     plugins
   },
-
-  // Browser
   {
     input,
     output: {
       file: 'dist/index.js',
       format: 'iife',
-      name: 'Notebook',
+      name: 'MyLibrary',
       sourcemap: true
     },
     plugins
   },
-
-  // Browser minified
   {
     input,
     output: {
@@ -61,6 +61,9 @@ export default [
       name: 'Notebook',
       sourcemap: true
     },
-    plugins: [...plugins, terser()]
+    plugins: [
+      ...plugins,
+      terser()
+    ]
   }
 ];
