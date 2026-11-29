@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import notebookViteResolver from "@zikojs/notebook-vite-resolver"
+import { viteSingleFile } from 'vite-plugin-singlefile'
 
 export default defineConfig({
     optimizeDeps: {
@@ -20,12 +21,21 @@ export default defineConfig({
                 "vanjs-core"
             ]
         }),
+        viteSingleFile({
+            removeViteModuleLoader: true,
+            outputFileName: 'app.html'
+        })
     ],
-    build:{
-        rolldownOptions:{
-            output:{
-                codeSplitting : true
-            }
-        }
+    // build:{
+    //     rolldownOptions:{
+    //         output:{
+    //             codeSplitting : true
+    //         }
+    //     }
+    // }
+    build: {
+        assetsInlineLimit: Infinity,
+        cssCodeSplit: false,
+        minify: true
     }
 });
