@@ -43,6 +43,14 @@
   border-color: var(--primary-hover);
 }
 
+.ziko-notebook .header .toolbar .btn:not(.btn-primary) {
+  background: var(--surface);
+}
+
+.ziko-notebook .header .toolbar .btn:not(.btn-primary):hover {
+  background: var(--surface-hover);
+}
+
 .ziko-notebook .btn-active {
   background: var(--surface-active);
   border-color: var(--border-active);
