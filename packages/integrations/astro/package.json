@@ -1,6 +1,6 @@
 {
   "name": "@zikojs/astro-notebook",
-  "version": "0.6.9",
+  "version": "0.6.10",
   "description": "zikojs notebook astro integration",
   "main": "src/index.ts",
   "publishConfig": {
