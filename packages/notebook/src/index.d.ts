@@ -16,6 +16,7 @@ export interface NotebookCell {
 }
 
 export type NotebookCells = MaybePromise<NotebookCell[]>;
+export type NotebookTheme = "system" | "light" | "dark";
 
 export interface NotebookOptions {
   /**
@@ -28,6 +29,10 @@ export interface NotebookOptions {
   minLines?: number;
   maxCells?: number;
   showHeader?: boolean;
+  /**
+   * Color theme. Defaults to the user's system preference.
+   */
+  theme?: NotebookTheme;
   codeMirrorConfig?: unknown[] | Record<string, unknown>;
   codeMirrorPlugins?: unknown[];
   runtimePlugins?: Array<{
@@ -61,7 +66,9 @@ export declare class UINotebook extends UIElement {
   rehypePlugins: unknown[];
   minLines: number;
   maxCells: number;
+  theme: NotebookTheme;
 
+  setTheme(theme: NotebookTheme): void;
   runCell(id: number): Promise<void>;
   runAllCells(): Promise<void>;
 

@@ -11,7 +11,7 @@
   border-radius: 4px;
   font-size: 12px;
   font-weight: 500;
-  color: #334155;
+  color: var(--text-color);
   cursor: pointer;
   line-height: 1;
   white-space: nowrap;
@@ -19,7 +19,7 @@
 }
 
 .ziko-notebook .btn:hover {
-  background: #f1f5f9;
+  background: var(--surface-hover);
 }
 
 .ziko-notebook .btn:disabled {
@@ -44,8 +44,8 @@
 }
 
 .ziko-notebook .btn-active {
-  background: #e2e8f0;
-  border-color: #cbd5e1;
+  background: var(--surface-active);
+  border-color: var(--border-active);
 }
 
 .ziko-notebook .icon {

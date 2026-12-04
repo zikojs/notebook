@@ -12,12 +12,12 @@
 }
 
 .ziko-notebook .markdown-rendered-cell:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+  background: var(--surface-muted);
+  border-color: var(--border-active);
 }
 
 .ziko-notebook .cell.active .markdown-rendered-cell {
-  border-color: #94a3b8;
+  border-color: var(--text-muted);
 }
 
 .ziko-notebook .markdown-body {
@@ -61,7 +61,7 @@
 }
 
 .ziko-notebook .markdown-body code {
-  background: #f1f5f9;
+  background: var(--surface-hover);
   padding: 2px 4px;
   border-radius: 4px;
   font-family: ui-monospace, SFMono-Regular, monospace;
@@ -69,8 +69,8 @@
 }
 
 .ziko-notebook .markdown-body pre {
-  background: #1e293b;
-  color: #f8fafc;
+  background: var(--surface-muted);
+  color: var(--text-strong);
   padding: 10px;
   border-radius: 6px;
   overflow-x: auto;
@@ -86,6 +86,6 @@
 .ziko-notebook .markdown-body blockquote {
   border-left: 4px solid var(--primary);
   padding-left: 10px;
-  color: #64748b;
+  color: var(--text-muted);
   margin: 8px 0;
 }

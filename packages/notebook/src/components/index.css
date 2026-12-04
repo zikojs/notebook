@@ -9,8 +9,8 @@
   padding: 2px 4px;
   border: 1px solid var(--border-color);
   border-radius: 4px;
-  background: transparent;
-  color: #1e293b;
+  background: var(--surface);
+  color: var(--text-color);
   cursor: pointer;
   height: 28px;
   min-width: 50px;

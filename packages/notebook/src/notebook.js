@@ -37,6 +37,7 @@ export class UINotebook extends UIElement {
     minLines = 3,
     maxCells = Infinity,
     showHeader = true,
+    theme = "system",
     codeMirrorConfig = {},
     codeMirrorPlugins = [],
     runtimePlugins = [],
@@ -46,6 +47,7 @@ export class UINotebook extends UIElement {
     super({ element: "div" });
 
     this.setAttr({ class: "ziko-notebook" });
+    this.setTheme(theme);
 
     this.id = globalThis.crypto?.randomUUID
       ? globalThis.crypto.randomUUID()
@@ -154,6 +156,17 @@ export class UINotebook extends UIElement {
           console.error("Failed to initialize notebook:", error);
         });
     }
+  }
+
+  setTheme(theme) {
+    if (!["system", "light", "dark"].includes(theme)) {
+      throw new RangeError(
+        'Notebook theme must be "system", "light", or "dark".'
+      );
+    }
+
+    this.theme = theme;
+    this.setAttr({ "data-theme": theme });
   }
 
   /**

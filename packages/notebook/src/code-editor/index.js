@@ -13,13 +13,14 @@ import {
 } from "@codemirror/commands";
 import {
   bracketMatching,
+  HighlightStyle,
   indentUnit,
   syntaxHighlighting,
-  defaultHighlightStyle,
 } from "@codemirror/language";
 import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { javascript } from "@codemirror/lang-javascript";
 import { markdown } from "@codemirror/lang-markdown";
+import { tags as highlightTags } from "@lezer/highlight";
 import { tags } from "ziko/dom";
 
 const { div } = tags;
@@ -40,6 +41,78 @@ const themeFor = (runtime, runtimePlugins = []) => {
 
   return plugin?.theme ?? [];
 };
+
+const syntaxHighlightStyle = HighlightStyle.define([
+  { tag: highlightTags.meta, color: "var(--syntax-meta)" },
+  {
+    tag: highlightTags.link,
+    color: "var(--syntax-link)",
+    textDecoration: "underline",
+  },
+  {
+    tag: highlightTags.heading,
+    color: "var(--syntax-heading)",
+    textDecoration: "underline",
+    fontWeight: "bold",
+  },
+  { tag: highlightTags.emphasis, fontStyle: "italic" },
+  { tag: highlightTags.strong, fontWeight: "bold" },
+  { tag: highlightTags.strikethrough, textDecoration: "line-through" },
+  { tag: highlightTags.keyword, color: "var(--syntax-keyword)" },
+  {
+    tag: [
+      highlightTags.atom,
+      highlightTags.bool,
+      highlightTags.url,
+      highlightTags.contentSeparator,
+      highlightTags.labelName,
+    ],
+    color: "var(--syntax-literal)",
+  },
+  {
+    tag: [highlightTags.literal, highlightTags.inserted],
+    color: "var(--syntax-number)",
+  },
+  {
+    tag: [highlightTags.string, highlightTags.deleted],
+    color: "var(--syntax-string)",
+  },
+  {
+    tag: [
+      highlightTags.regexp,
+      highlightTags.escape,
+      highlightTags.special(highlightTags.string),
+    ],
+    color: "var(--syntax-special)",
+  },
+  {
+    tag: highlightTags.definition(highlightTags.variableName),
+    color: "var(--syntax-definition)",
+  },
+  {
+    tag: highlightTags.local(highlightTags.variableName),
+    color: "var(--syntax-variable)",
+  },
+  {
+    tag: [highlightTags.typeName, highlightTags.namespace],
+    color: "var(--syntax-type)",
+  },
+  { tag: highlightTags.className, color: "var(--syntax-class)" },
+  {
+    tag: [
+      highlightTags.special(highlightTags.variableName),
+      highlightTags.macroName,
+    ],
+    color: "var(--syntax-special)",
+  },
+  {
+    tag: highlightTags.definition(highlightTags.propertyName),
+    color: "var(--syntax-property)",
+  },
+  { tag: highlightTags.comment, color: "var(--syntax-comment)" },
+  { tag: highlightTags.invalid, color: "var(--syntax-invalid)" },
+]);
+
 export function createCodeEditor(app, cellData, actions) {
   const editorDom = div({ class: "input-wrapper" });
 
@@ -188,7 +261,7 @@ export function createCodeEditor(app, cellData, actions) {
         history(),
         bracketMatching(),
         closeBrackets(),
-        syntaxHighlighting(defaultHighlightStyle),
+        syntaxHighlighting(syntaxHighlightStyle),
         shortcutKeymap,
         EditorView.lineWrapping,
         indentUnit.of("  "),

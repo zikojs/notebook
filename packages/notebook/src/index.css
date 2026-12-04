@@ -7,10 +7,174 @@
   --border-color: #e2e8f0;
   --prompt-in: #303f9f;
   --prompt-out: #d62728;
-  --bg-editor: #f8fafc;
+  --notebook-bg: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --surface-active: #e2e8f0;
+  --text-color: #1e293b;
+  --text-muted: #64748b;
+  --text-strong: #0f172a;
+  --border-active: #cbd5e1;
+  --status-bg: #e0f2fe;
+  --error-color: #e11d48;
+  --error-bg: #fff1f2;
+  --error-border: #fecdd3;
+  --editor-active-line: rgba(2, 132, 199, 0.05);
+  --syntax-meta: #475569;
+  --syntax-link: #1d4ed8;
+  --syntax-heading: #0f172a;
+  --syntax-keyword: #7c3aed;
+  --syntax-literal: #1d4ed8;
+  --syntax-number: #047857;
+  --syntax-string: #b91c1c;
+  --syntax-special: #a16207;
+  --syntax-definition: #1d4ed8;
+  --syntax-variable: #1e293b;
+  --syntax-type: #047857;
+  --syntax-class: #0f766e;
+  --syntax-property: #854d0e;
+  --syntax-comment: #475569;
+  --syntax-invalid: #be123c;
+  --console-line: #dfe3ea;
+  --console-fg: #252b37;
+  --console-dim: #7a8396;
+  --console-string: #b4531c;
+  --console-number: #1d5fd1;
+  --console-bool: #7a3fc4;
+  --console-key: #0b7a6c;
+  --console-warn-bg: #fff6da;
+  --console-warn-fg: #7a5a00;
+  --console-error-bg: #ffeceb;
+  --console-error-fg: #b3261e;
+  --console-hover: #f3f5f9;
 
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #1e293b;
+  color: var(--text-color);
+  color-scheme: light;
+  background-color: var(--notebook-bg);
+}
+
+.ziko-notebook[data-theme="dark"] {
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --border-color: #334155;
+  --prompt-in: #a5b4fc;
+  --prompt-out: #fda4af;
+  --notebook-bg: #0f172a;
+  --surface: #111c2f;
+  --surface-muted: #1e293b;
+  --surface-hover: #263449;
+  --surface-active: #334155;
+  --text-color: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-strong: #f8fafc;
+  --border-active: #475569;
+  --status-bg: #0c4a6e;
+  --error-color: #fda4af;
+  --error-bg: #4c1d2b;
+  --error-border: #9f1239;
+  --editor-active-line: rgba(56, 189, 248, 0.1);
+  --syntax-meta: #cbd5e1;
+  --syntax-link: #93c5fd;
+  --syntax-heading: #f8fafc;
+  --syntax-keyword: #d8b4fe;
+  --syntax-literal: #93c5fd;
+  --syntax-number: #6ee7b7;
+  --syntax-string: #fca5a5;
+  --syntax-special: #fcd34d;
+  --syntax-definition: #93c5fd;
+  --syntax-variable: #e2e8f0;
+  --syntax-type: #5eead4;
+  --syntax-class: #67e8f9;
+  --syntax-property: #fcd34d;
+  --syntax-comment: #cbd5e1;
+  --syntax-invalid: #fda4af;
+  --console-line: #334155;
+  --console-fg: #e2e8f0;
+  --console-dim: #94a3b8;
+  --console-string: #fb923c;
+  --console-number: #60a5fa;
+  --console-bool: #c084fc;
+  --console-key: #5eead4;
+  --console-warn-bg: #3f351c;
+  --console-warn-fg: #fcd34d;
+  --console-error-bg: #4c1d2b;
+  --console-error-fg: #fda4af;
+  --console-hover: #263449;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ziko-notebook[data-theme="system"] {
+    --primary: #0284c7;
+    --primary-hover: #0369a1;
+    --border-color: #334155;
+    --prompt-in: #a5b4fc;
+    --prompt-out: #fda4af;
+    --notebook-bg: #0f172a;
+    --surface: #111c2f;
+    --surface-muted: #1e293b;
+    --surface-hover: #263449;
+    --surface-active: #334155;
+    --text-color: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-strong: #f8fafc;
+    --border-active: #475569;
+    --status-bg: #0c4a6e;
+    --error-color: #fda4af;
+    --error-bg: #4c1d2b;
+    --error-border: #9f1239;
+    --editor-active-line: rgba(56, 189, 248, 0.1);
+    --syntax-meta: #cbd5e1;
+    --syntax-link: #93c5fd;
+    --syntax-heading: #f8fafc;
+    --syntax-keyword: #d8b4fe;
+    --syntax-literal: #93c5fd;
+    --syntax-number: #6ee7b7;
+    --syntax-string: #fca5a5;
+    --syntax-special: #fcd34d;
+    --syntax-definition: #93c5fd;
+    --syntax-variable: #e2e8f0;
+    --syntax-type: #5eead4;
+    --syntax-class: #67e8f9;
+    --syntax-property: #fcd34d;
+    --syntax-comment: #cbd5e1;
+    --syntax-invalid: #fda4af;
+    --console-line: #334155;
+    --console-fg: #e2e8f0;
+    --console-dim: #94a3b8;
+    --console-string: #fb923c;
+    --console-number: #60a5fa;
+    --console-bool: #c084fc;
+    --console-key: #5eead4;
+    --console-warn-bg: #3f351c;
+    --console-warn-fg: #fcd34d;
+    --console-error-bg: #4c1d2b;
+    --console-error-fg: #fda4af;
+    --console-hover: #263449;
+    color-scheme: dark;
+  }
+}
+
+.ziko-notebook[data-theme="light"] {
+  color-scheme: light;
+}
+
+.ziko-notebook .console-feed {
+  --cf-line: var(--console-line);
+  --cf-fg: var(--console-fg);
+  --cf-dim: var(--console-dim);
+  --cf-str: var(--console-string);
+  --cf-num: var(--console-number);
+  --cf-bool: var(--console-bool);
+  --cf-nul: var(--console-dim);
+  --cf-key: var(--console-key);
+  --cf-warn-bg: var(--console-warn-bg);
+  --cf-warn-fg: var(--console-warn-fg);
+  --cf-err-bg: var(--console-error-bg);
+  --cf-err-fg: var(--console-error-fg);
+  --cf-hover: var(--console-hover);
 }
 
 
@@ -18,7 +182,7 @@
 
 .ziko-notebook .notebook {
   max-width: 900px;
-  /* margin: 16px auto; */
+  margin: 16px auto;
   padding: 0 8px;
   display: flex;
   flex-direction: column;
@@ -37,7 +201,7 @@
   border-radius: 6px;
   padding: 8px;
   gap: 2px;
-  /* background: #ffffff; */
+  background: var(--surface);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
   position: relative;
   min-width: 400px;
@@ -82,7 +246,7 @@
 .ziko-notebook .input-wrapper {
   border: 1px solid var(--border-color);
   border-radius: 4px;
-  /* background: var(--bg-editor); */
+  background: var(--surface-muted);
   overflow: hidden;
   flex: 1 1 0;
   min-width: 0;
@@ -91,14 +255,15 @@
 }
 
 .ziko-notebook .cell.active .input-wrapper {
-  border-color: #cbd5e1;
+  border-color: var(--border-active);
 }
 
 .ziko-notebook .input-wrapper .CodeMirror {
   font-family: "Fira Code", SFMono-Regular, Consolas, monospace;
   font-size: 13px;
   height: auto !important;
-  background: transparent;
+  background: var(--surface-muted);
+  color: var(--text-color);
   border-radius: 4px;
 }
 
@@ -107,8 +272,27 @@
   overflow-x: auto !important;
 }
 
-.ziko-notebook .input-wrapper .CodeMirror-activeline-background {
-  background: rgba(2, 132, 199, 0.05);
+.ziko-notebook .input-wrapper .cm-activeLine {
+  background: var(--editor-active-line);
+}
+
+.ziko-notebook .input-wrapper .cm-editor {
+  color: var(--text-color);
+  background: var(--surface-muted);
+}
+
+.ziko-notebook .input-wrapper .cm-content {
+  caret-color: var(--text-strong);
+}
+
+.ziko-notebook .input-wrapper .cm-gutters {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  border-color: var(--border-color);
+}
+
+.ziko-notebook .input-wrapper .cm-activeLineGutter {
+  color: var(--text-color);
 }
 
 .ziko-notebook .cell-controls {
