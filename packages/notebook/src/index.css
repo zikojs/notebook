@@ -1,4 +1,4 @@
-/* @import '@zikojs/console/style.css'; */
+@import '@zikojs/console/style.css';
 @import './components/index.css';
 
 .ziko-notebook {
