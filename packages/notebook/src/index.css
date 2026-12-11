@@ -162,6 +162,31 @@
   color-scheme: light;
 }
 
+.ziko-notebook[data-transparent="true"] {
+  --surface: transparent;
+  --surface-muted: transparent;
+  --surface-hover: color-mix(in srgb, var(--text-color) 8%, transparent);
+  --surface-active: color-mix(in srgb, var(--text-color) 14%, transparent);
+  --notebook-bg: transparent;
+}
+
+.ziko-notebook[data-transparent="true"] .cell,
+.ziko-notebook[data-transparent="true"] .input-wrapper,
+.ziko-notebook[data-transparent="true"] .output-wrapper,
+.ziko-notebook[data-transparent="true"] .output-area,
+.ziko-notebook[data-transparent="true"] .runtime-select,
+.ziko-notebook[data-transparent="true"] .header .toolbar .btn:not(.btn-primary) {
+  background: transparent;
+}
+
+.ziko-notebook[data-transparent="true"] .cell {
+  box-shadow: none;
+}
+
+.ziko-notebook[data-transparent="true"] .cell.active {
+  box-shadow: none;
+}
+
 .ziko-notebook .console-feed {
   --cf-line: var(--console-line);
   --cf-fg: var(--console-fg);

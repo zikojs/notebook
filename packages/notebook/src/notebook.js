@@ -38,6 +38,7 @@ export class UINotebook extends UIElement {
     maxCells = Infinity,
     showHeader = true,
     theme = "system",
+    transparent = false,
     codeMirrorConfig = {},
     codeMirrorPlugins = [],
     runtimePlugins = [],
@@ -48,6 +49,7 @@ export class UINotebook extends UIElement {
 
     this.setAttr({ class: "ziko-notebook" });
     this.setTheme(theme);
+    this.setTransparent(transparent);
 
     this.id = globalThis.crypto?.randomUUID
       ? globalThis.crypto.randomUUID()
@@ -167,6 +169,13 @@ export class UINotebook extends UIElement {
 
     this.theme = theme;
     this.setAttr({ "data-theme": theme });
+  }
+
+  setTransparent(transparent) {
+    this.transparent = Boolean(transparent);
+    this.setAttr({
+      "data-transparent": this.transparent ? "true" : "false",
+    });
   }
 
   /**

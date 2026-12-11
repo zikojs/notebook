@@ -8,3 +8,15 @@ theme when creating a notebook, or change it later:
 const notebook = new UINotebook({ theme: "dark" });
 notebook.setTheme("light"); // "system", "light", or "dark"
 ```
+
+Set `transparent: true` to make the notebook, cells, editor, and outputs
+transparent while keeping theme-aware borders and text:
+
+```js
+const notebook = new UINotebook({
+  theme: "system",
+  transparent: true,
+});
+
+notebook.setTransparent(false);
+```
