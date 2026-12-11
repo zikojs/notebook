@@ -62,3 +62,26 @@ test("rerunning a cell clears its timers and event listeners", async () => {
     listener: 1,
   });
 });
+
+test("const variables cannot be reassigned", async () => {
+  const scope = Object.create(null);
+
+  await evaluateCodeAsync(
+    "const immutable = 10;",
+    null,
+    {},
+    scope,
+  );
+
+  await assert.rejects(
+    evaluateCodeAsync(
+      "immutable = 11;",
+      null,
+      {},
+      scope,
+    ),
+    /Assignment to constant variable "immutable"/,
+  );
+
+  assert.equal(scope.immutable, 10);
+});

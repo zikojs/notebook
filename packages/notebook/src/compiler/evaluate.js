@@ -89,6 +89,17 @@ export const evaluateCodeAsync = async (
 ) => {
   const validScope = scope || Object.create(null);
   const cellCleanup = cleanup || [];
+  const defineConst = (name, getValue) =>
+    Object.defineProperty(validScope, name, {
+      configurable: true,
+      enumerable: true,
+      get: getValue,
+      set() {
+        throw new TypeError(
+          `Assignment to constant variable "${name}".`
+        );
+      },
+    });
 
   validScope.console = Console;
   runCleanup(cellCleanup);
@@ -147,6 +158,7 @@ export const evaluateCodeAsync = async (
   const runCell = new Function(
     "TARGET",
     "__scope__",
+    "__defineConst__",
     "setInterval",
     "setTimeout",
     "requestAnimationFrame",
@@ -176,6 +188,7 @@ export const evaluateCodeAsync = async (
     () => runCell(
       TARGET,
       validScope,
+      defineConst,
       runtimeGlobals.setInterval,
       runtimeGlobals.setTimeout,
       runtimeGlobals.requestAnimationFrame,
