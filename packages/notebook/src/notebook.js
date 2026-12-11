@@ -368,6 +368,8 @@ export class UINotebook extends UIElement {
 
         if (!code.trim()) return;
 
+        cellData._cleanup ||= [];
+        app._cleanupCell(cellData);
         cellData._outputRef.replaceChildren();
 
         let hasError = false;
@@ -383,6 +385,7 @@ export class UINotebook extends UIElement {
               cdnFallback: app.cdnFallback,
               plugins: app.runtimePlugins,
               runtime: cellData.runtime,
+              cleanup: cellData._cleanup,
             },
             scope
           );
@@ -673,6 +676,12 @@ addCell(type = "code", initialCode = null, afterId = null, readonly = false) {
     if (cells.length <= 1) return;
 
     const index = cells.findIndex((cell) => cell.id === id);
+    const deletedCell = cells[index];
+
+    if (deletedCell) {
+      this._cleanupCell(deletedCell);
+    }
+
     const updatedCells = cells.filter(
       (cell) => cell.id !== id
     );
@@ -761,6 +770,7 @@ nextCell(currentId, defaultType) {
 
   clearOutputs() {
     this.store.get("cells").forEach((cell) => {
+      this._cleanupCell(cell);
       cell.execCount = null;
       cell.outputNode = null;
       cell.hasDomOutput = false;
@@ -798,6 +808,16 @@ nextCell(currentId, defaultType) {
     }
 
     return window.__notebook_scope_map.get(this.id);
+  }
+
+  _cleanupCell(cell) {
+    if (!cell._cleanup) {
+      cell._cleanup = [];
+    }
+
+    for (const dispose of cell._cleanup.splice(0)) {
+      dispose();
+    }
   }
 
   

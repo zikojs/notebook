@@ -10,6 +10,71 @@ const Console = {
   error : (...args) => div(_Console.error(...args))
 }
 
+const runCleanup = (cleanup) => {
+  if (!cleanup) return;
+
+  for (const dispose of cleanup.splice(0)) {
+    dispose();
+  }
+};
+
+const createTrackedRuntime = (cleanup) => {
+  const trackedSetInterval = (...args) => {
+    const id = globalThis.setInterval(...args);
+    cleanup.push(() => globalThis.clearInterval(id));
+    return id;
+  };
+
+  const trackedSetTimeout = (...args) => {
+    const id = globalThis.setTimeout(...args);
+    cleanup.push(() => globalThis.clearTimeout(id));
+    return id;
+  };
+
+  const trackedRequestAnimationFrame = (...args) => {
+    if (typeof globalThis.requestAnimationFrame !== "function") {
+      return undefined;
+    }
+
+    const id = globalThis.requestAnimationFrame(...args);
+    cleanup.push(() => globalThis.cancelAnimationFrame(id));
+    return id;
+  };
+
+  return {
+    setInterval: trackedSetInterval,
+    setTimeout: trackedSetTimeout,
+    requestAnimationFrame: trackedRequestAnimationFrame,
+  };
+};
+
+const trackEventListeners = async (cleanup, execute) => {
+  if (
+    typeof globalThis.EventTarget !== "function" ||
+    typeof globalThis.EventTarget.prototype.addEventListener !== "function"
+  ) {
+    return execute();
+  }
+
+  const originalAddEventListener =
+    globalThis.EventTarget.prototype.addEventListener;
+
+  globalThis.EventTarget.prototype.addEventListener =
+    function trackedAddEventListener(type, listener, options) {
+      originalAddEventListener.call(this, type, listener, options);
+      cleanup.push(() =>
+        this.removeEventListener(type, listener, options)
+      );
+    };
+
+  try {
+    return await execute();
+  } finally {
+    globalThis.EventTarget.prototype.addEventListener =
+      originalAddEventListener;
+  }
+};
+
 export const evaluateCodeAsync = async (
   code,
   TARGET,
@@ -18,12 +83,15 @@ export const evaluateCodeAsync = async (
     plugins = [],
     runtime = null,
     cdnFallback = true,
+    cleanup = null,
   } = {},
   scope,
 ) => {
   const validScope = scope || Object.create(null);
+  const cellCleanup = cleanup || [];
 
   validScope.console = Console;
+  runCleanup(cellCleanup);
 
   const context = {
     TARGET,
@@ -79,6 +147,9 @@ export const evaluateCodeAsync = async (
   const runCell = new Function(
     "TARGET",
     "__scope__",
+    "setInterval",
+    "setTimeout",
+    "requestAnimationFrame",
     `
     // Bind the active TARGET for this cell evaluation
     if (typeof __Ziko__ !== "undefined" && __Ziko__.__Config__) {
@@ -98,9 +169,17 @@ export const evaluateCodeAsync = async (
     `,
   );
 
-  let result = await runCell(
-    TARGET,
-    validScope,
+  const runtimeGlobals = createTrackedRuntime(cellCleanup);
+
+  let result = await trackEventListeners(
+    cellCleanup,
+    () => runCell(
+      TARGET,
+      validScope,
+      runtimeGlobals.setInterval,
+      runtimeGlobals.setTimeout,
+      runtimeGlobals.requestAnimationFrame,
+    ),
   );
 
   for (const plugin of plugins) {
