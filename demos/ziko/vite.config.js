@@ -3,7 +3,14 @@ import notebookViteResolver from "@zikojs/notebook-vite-resolver"
 import { viteSingleFile } from 'vite-plugin-singlefile'
 
 export default defineConfig({
+    resolve: {
+        dedupe: ["svelte"],
+    },
     optimizeDeps: {
+        include: [
+            "svelte",
+            "svelte/internal/client",
+        ],
         exclude: ["preact"],
     },
     plugins: [
