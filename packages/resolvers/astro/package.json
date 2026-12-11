@@ -1,6 +1,6 @@
 {
   "name": "@zikojs/notebook-astro-resolver",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "zikojs notebook astro resolver",
   "main": "src/index.js",
   "publishConfig": {
