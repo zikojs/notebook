@@ -25,3 +25,40 @@ test("imports and declarations are shared between cells", async () => {
   assert.equal(scope.value, 42);
   assert.equal(scope.doubled, 84);
 });
+
+test("rerunning a cell clears its timers and event listeners", async () => {
+  const scope = Object.create(null);
+  const cleanup = [];
+
+  await evaluateCodeAsync(
+    `
+      const target = new EventTarget();
+      const calls = { interval: 0, listener: 0 };
+    `,
+    null,
+    { cleanup },
+    scope,
+  );
+
+  const runInteractiveCode = () =>
+    evaluateCodeAsync(
+      `
+        setInterval(() => calls.interval++, 100);
+        target.addEventListener("change", () => calls.listener++);
+      `,
+      null,
+      { cleanup },
+      scope,
+    );
+
+  await runInteractiveCode();
+  await runInteractiveCode();
+  scope.target.dispatchEvent(new Event("change"));
+
+  await new Promise((resolve) => setTimeout(resolve, 130));
+
+  assert.deepEqual(scope.calls, {
+    interval: 1,
+    listener: 1,
+  });
+});
