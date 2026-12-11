@@ -7,7 +7,7 @@
     "access": "public"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test test/*.test.js",
     "dev": "cross-env NODE_ENV=development rollup --config rollup.config.js",
     "watch": "cross-env NODE_ENV=development rollup --config rollup.config.js -w",
     "build": "pnpx rollup --config rollup.config.js"
