@@ -2,6 +2,7 @@ import { UINotebook  } from "@zikojs/notebook";
 import { reactPlugin } from '@zikojs/notebook-runtime-react'
 import { sveltePlugin } from '@zikojs/notebook-runtime-svelte'
 import { preactPlugin } from '@zikojs/notebook-runtime-preact'
+import { vuePlugin } from '@zikojs/notebook-runtime-vue'
 
 import rehypeMindElixir from 'rehype-mind-elixir'
 import rehypeMermaid from 'rehype-mermaid'
@@ -108,6 +109,29 @@ TARGET.appendChild(container);
 createRoot(container).render(<App />);
     `
 
+  },
+  {
+    runtime : 'vue',
+    code : `<script setup>
+import { ref } from "vue";
+
+const count = ref(0);
+</script>
+
+<template>
+  <button @click="count++">Vue Counter: {{ count }}</button>
+</template>
+
+<style>
+button {
+  padding: 8px 12px;
+  background: #42b883;
+  color: white;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+</style>`
   }
 ];
 
@@ -123,7 +147,8 @@ const notebookApp = new UINotebook({
   runtimePlugins : [
     reactPlugin(),
     sveltePlugin(),
-    preactPlugin()
+    preactPlugin(),
+    vuePlugin()
   ],
   rehypePlugins : [rehypeMermaid, rehypeMindElixir]
   

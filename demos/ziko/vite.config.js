@@ -25,6 +25,7 @@ export default defineConfig({
                 "react",
                 "react-dom/client",
                 "react/jsx-runtime",
+                "vue",
                 "vanjs-core"
             ]
         }),
