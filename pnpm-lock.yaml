@@ -429,6 +429,9 @@ importers:
       vue:
         specifier: ^3.5.25
         version: 3.5.47
+      ziko:
+        specifier: 'catalog:'
+        version: 2.0.0-rc.16
 
 packages:
 

@@ -5,6 +5,7 @@ import {
   compileTemplate,
 } from "@vue/compiler-sfc";
 import { vue } from "@codemirror/lang-vue";
+import { tags } from "ziko/dom";
 import { vueRuntime } from "./runtime.js";
 
 export const VueIdentifier = "vue";
@@ -243,11 +244,10 @@ export const vuePlugin = () => ({
 
       return TARGET.__vueApp;
     } catch (error) {
-      const output = document.createElement("pre");
-      output.textContent = `Vue Error: ${error.message}`;
-      output.style.color = "red";
-      output.style.whiteSpace = "pre-wrap";
-      TARGET.replaceChildren(output);
+      tags.pre(`Vue Error: ${error.message}`).style({
+        color: "red",
+        whiteSpace: "pre-wrap",
+      }).mount(TARGET);
       console.error(error);
     }
   },

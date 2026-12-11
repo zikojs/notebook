@@ -23,7 +23,8 @@
   },
   "dependencies": {
     "@codemirror/lang-vue": "^0.1.3",
-    "@vue/compiler-sfc": "^3.5.25"
+    "@vue/compiler-sfc": "^3.5.25",
+    "ziko": "catalog:"
   },
   "peerDependencies": {
     "vue": "^3.5.25"
