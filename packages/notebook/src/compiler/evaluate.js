@@ -22,7 +22,6 @@ export const evaluateCodeAsync = async (
   scope,
 ) => {
   const validScope = scope || Object.create(null);
-  const importScope = Object.create(null);
 
   validScope.console = Console;
 
@@ -69,20 +68,17 @@ export const evaluateCodeAsync = async (
   }
 
   compiledCode = await transformImportsAndScope(
-  compiledCode,
-  {
-    importMap,
-    plugins,
-    cdnFallback,
-    importScopeIdentifier: "__imports__",
-  },
-);
-// console.log(compiledCode)
+    compiledCode,
+    {
+      importMap,
+      plugins,
+      cdnFallback,
+    },
+  );
 
   const runCell = new Function(
     "TARGET",
     "__scope__",
-    "__imports__",
     `
     // Bind the active TARGET for this cell evaluation
     if (typeof __Ziko__ !== "undefined" && __Ziko__.__Config__) {
@@ -95,11 +91,9 @@ export const evaluateCodeAsync = async (
     return (async () => {
       with (__scope__) {
         return await (async () => {
-          with (__imports__) {
-            ${compiledCode}
-          }
+          ${compiledCode}
         })();
-        }
+      }
     })();
     `,
   );
@@ -107,7 +101,6 @@ export const evaluateCodeAsync = async (
   let result = await runCell(
     TARGET,
     validScope,
-    importScope,
   );
 
   for (const plugin of plugins) {
