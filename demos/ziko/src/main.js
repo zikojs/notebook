@@ -144,6 +144,7 @@ const notebookApp = new UINotebook({
   codeMirrorPlugins: [],
   minLines: 4,
   maxCells: 10,
+  transparent : true,
   runtimePlugins : [
     reactPlugin(),
     sveltePlugin(),

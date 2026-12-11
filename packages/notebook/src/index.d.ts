@@ -33,6 +33,11 @@ export interface NotebookOptions {
    * Color theme. Defaults to the user's system preference.
    */
   theme?: NotebookTheme;
+  /**
+   * Keep the notebook, cells, editor, and outputs transparent while
+   * preserving theme-aware borders and text.
+   */
+  transparent?: boolean;
   codeMirrorConfig?: unknown[] | Record<string, unknown>;
   codeMirrorPlugins?: unknown[];
   runtimePlugins?: Array<{
@@ -67,8 +72,10 @@ export declare class UINotebook extends UIElement {
   minLines: number;
   maxCells: number;
   theme: NotebookTheme;
+  transparent: boolean;
 
   setTheme(theme: NotebookTheme): void;
+  setTransparent(transparent: boolean): void;
   runCell(id: number): Promise<void>;
   runAllCells(): Promise<void>;
 
