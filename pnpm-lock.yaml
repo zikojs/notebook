@@ -172,7 +172,7 @@ catalogs:
       version: 3.35.1
     ziko:
       specifier: latest
-      version: 2.0.0-rc.15
+      version: 2.0.0-rc.16
 
 importers:
 
@@ -210,7 +210,7 @@ importers:
         version: 7.4.7(@types/node@24.19.2)(terser@5.51.4)(yaml@2.9.1)
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.15
+        version: 2.0.0-rc.16
 
   demos/starlight:
     dependencies:
@@ -247,6 +247,9 @@ importers:
       '@zikojs/notebook-vite-resolver':
         specifier: workspace:*
         version: link:../../packages/resolvers/vite
+      '@zikojs/ufunc':
+        specifier: ^0.1.2
+        version: 0.1.2
       canvas-confetti:
         specifier: ^1.9.4
         version: 1.9.4
@@ -283,7 +286,7 @@ importers:
         version: link:../../notebook
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.15
+        version: 2.0.0-rc.16
 
   packages/notebook:
     dependencies:
@@ -337,7 +340,7 @@ importers:
         version: 1.6.2
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.15
+        version: 2.0.0-rc.16
     devDependencies:
       '@rollup/plugin-commonjs':
         specifier: ^29.0.3
@@ -365,13 +368,13 @@ importers:
         version: link:../vite
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.15
+        version: 2.0.0-rc.16
 
   packages/resolvers/vite:
     dependencies:
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.15
+        version: 2.0.0-rc.16
 
   packages/runtimes/preact:
     dependencies:
@@ -407,7 +410,7 @@ importers:
         version: 5.57.3
       ziko:
         specifier: 'catalog:'
-        version: 2.0.0-rc.15
+        version: 2.0.0-rc.16
 
 packages:
 
@@ -1525,6 +1528,9 @@ packages:
   '@zikojs/astro@0.3.5':
     resolution: {integrity: sha512-zm31SJnE0YP6sGlnopM0ix0EGwPFYWkOMQkUfW1DU0oyDzJ9cQfK3xWTUIjjhLlNQTOAb937tzGsu+KXvaKABg==}
 
+  '@zikojs/complex@0.1.2':
+    resolution: {integrity: sha512-OPZCAn9WyQx6XGHJPhsDGEdJg66k52SOfgcoUN8IsvtDGCYYRfDmVDXUbc9qOFVdcpyixAktKpfh962lV/mEZQ==}
+
   '@zikojs/console@0.9.3':
     resolution: {integrity: sha512-msa7cE+sRlopK8dHpwLPODpyPHQZRTkkIUd4jWBaBvTp1En4tbvivc/ruSAz0v2TUpvu3Ueh5eLIufMhd/ssrw==}
 
@@ -1548,6 +1554,9 @@ packages:
 
   '@zikojs/server@0.6.1':
     resolution: {integrity: sha512-CKj18zucZ8YaKC4fy3CCvFQgkm6sb7pYeMkQcZY5yqp3Nwuuogl7yGeIlslP9ACqLE7ojFBnQcDyd7luWCSoJg==}
+
+  '@zikojs/ufunc@0.1.2':
+    resolution: {integrity: sha512-ge36bit1BoQvSK4RBSXg/Ee+GzW+Tn24/Dl7L0kyN40nHVHUcIVhUZCgC8rp/WWRtjhUzqk8/8T6wPdTmQ3KvQ==}
 
   accepts@2.0.0:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
@@ -3897,6 +3906,9 @@ packages:
   ziko@2.0.0-rc.15:
     resolution: {integrity: sha512-UaVjq8/jX0n6vwun5befcm9m5sxzHQgT2xgB6owGCtWfbpxMEda/0fZUTd86LSMuwLuayxXFRiCEddr+0IoPqg==}
 
+  ziko@2.0.0-rc.16:
+    resolution: {integrity: sha512-856W3Yb8YFSNtQ7Poa9s7xMPx9+9mHvRXWHXm0OmmW8fo/wdz1/XNxPZ6RbRncHJAkZZeqqE+RQtEhGYCF5Z2g==}
+
   zimmerframe@1.1.5:
     resolution: {integrity: sha512-msJxIvYDYcoNL+PJsu+7qmpDWsYmAxTY+2TNYXXF0hzBzBk0BMecOqDOG/EckUoKCuKwObfbugIl8QpqHDXeFA==}
 
@@ -4976,6 +4988,10 @@ snapshots:
       - tsx
       - yaml
 
+  '@zikojs/complex@0.1.2':
+    dependencies:
+      ziko: 2.0.0-rc.16
+
   '@zikojs/console@0.9.3':
     dependencies:
       ziko: 2.0.0-rc.15
@@ -5039,6 +5055,11 @@ snapshots:
       - terser
       - tsx
       - yaml
+
+  '@zikojs/ufunc@0.1.2':
+    dependencies:
+      '@zikojs/complex': 0.1.2
+      ziko: 2.0.0-rc.16
 
   accepts@2.0.0:
     dependencies:
@@ -7704,6 +7725,8 @@ snapshots:
   ziko@2.0.0-rc.12: {}
 
   ziko@2.0.0-rc.15: {}
+
+  ziko@2.0.0-rc.16: {}
 
   zimmerframe@1.1.5: {}
 
