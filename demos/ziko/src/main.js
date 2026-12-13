@@ -133,12 +133,12 @@ button {
 }
 </style>`
   }, 
-  {
-    code : 'const a = 1'
-  },
-  {
-    code : 'const a = 1'
-  }
+  // {
+  //   code : 'const a = 1'
+  // },
+  // {
+  //   code : 'const a = 1'
+  // }
 ];
 
 const notebookApp = new UINotebook({

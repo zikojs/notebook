@@ -520,16 +520,21 @@ export class UINotebook extends UIElement {
 
     cellData._editor.sync(isActive, isMarkdownView);
 
-    cellData._bodySlot.replaceChildren(
-      isMarkdownView
-        ? MarkdownView({
-            cellData,
-            actions: cellData._actions,
-            remarkPlugins: this.remarkPlugins,
-            rehypePlugins: this.rehypePlugins,
-          })
-        : cellData._editor.dom
-    );
+    const bodyContent = isMarkdownView
+      ? MarkdownView({
+          cellData,
+          actions: cellData._actions,
+          remarkPlugins: this.remarkPlugins,
+          rehypePlugins: this.rehypePlugins,
+        })
+      : cellData._editor.dom;
+
+    if (
+      cellData._bodySlot.childNodes.length !== 1 ||
+      cellData._bodySlot.firstChild !== bodyContent
+    ) {
+      cellData._bodySlot.replaceChildren(bodyContent);
+    }
 
     const showOutput =
       cellData.type === "code" && cellData.hasDomOutput;
@@ -542,12 +547,24 @@ export class UINotebook extends UIElement {
 
   _renderAllCells() {
     const cells = this.store.get("cells");
-
-    this.cellsContainer.replaceChildren(
-      ...cells.map(
-        (cell) => cell._dom || this._buildCellDom(cell)
-      )
+    const cellNodes = cells.map(
+      (cell) => cell._dom || this._buildCellDom(cell)
     );
+    const desiredNodes = new Set(cellNodes);
+
+    for (const child of [...this.cellsContainer.children]) {
+      if (!desiredNodes.has(child)) {
+        child.remove();
+      }
+    }
+
+    cellNodes.forEach((node, index) => {
+      const currentNode = this.cellsContainer.children[index];
+
+      if (currentNode !== node) {
+        this.cellsContainer.insertBefore(node, currentNode || null);
+      }
+    });
   }
 
   setActiveCell(id) {
@@ -720,12 +737,7 @@ nextCell(currentId, defaultType) {
   if (index === -1) return;
 
   if (index === cells.length - 1) {
-    const newId = this.addCell(defaultType, null, currentId);
-
-    if (newId !== null) {
-      this.focusCell(newId);
-    }
-
+    this.addCell(defaultType, null, currentId);
     return;
   }
 
