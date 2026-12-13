@@ -132,6 +132,12 @@ button {
   cursor: pointer;
 }
 </style>`
+  }, 
+  {
+    code : 'const a = 1'
+  },
+  {
+    code : 'const a = 1'
   }
 ];
 

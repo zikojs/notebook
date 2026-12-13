@@ -3,6 +3,8 @@ import { Console as _Console } from '@zikojs/console/no-css'
 import { tags } from 'ziko/dom'
 const { div } = tags
 
+const lexicalBindingsByScope = new WeakMap();
+
 const Console = {
   log : (...args) => div(_Console.log(...args)),
   table : (...args) => div(_Console.table(...args)),
@@ -29,6 +31,74 @@ const descriptorsMatch = (left, right) => {
     left.get === right.get &&
     left.set === right.set
   );
+};
+
+const clearBindings = (scope, bindings) => {
+  if (!bindings) return;
+
+  for (const { name, descriptor } of bindings.splice(0)) {
+    if (
+      descriptorsMatch(
+        descriptor,
+        Object.getOwnPropertyDescriptor(scope, name),
+      )
+    ) {
+      delete scope[name];
+    }
+  }
+};
+
+const clearLexicalBindings = (scope, bindings, lexicalBindings) => {
+  if (!bindings) return;
+
+  for (const binding of bindings.splice(0)) {
+    if (lexicalBindings.get(binding.name) !== binding) continue;
+
+    const descriptor = Object.getOwnPropertyDescriptor(
+      scope,
+      binding.name,
+    );
+    const matches =
+      binding.kind === "let"
+        ? descriptor &&
+          descriptor.configurable === binding.descriptor.configurable &&
+          descriptor.enumerable === binding.descriptor.enumerable &&
+          descriptor.writable === binding.descriptor.writable &&
+          typeof descriptor.get === "undefined"
+        : descriptorsMatch(binding.descriptor, descriptor);
+
+    if (matches) {
+      delete scope[binding.name];
+      lexicalBindings.delete(binding.name);
+    }
+  }
+};
+
+const registerLexicalBinding = (
+  scope,
+  lexicalBindings,
+  bindings,
+  name,
+  kind,
+  descriptor,
+) => {
+  if (lexicalBindings.has(name)) {
+    throw new SyntaxError(
+      `Identifier '${name}' has already been declared.`,
+    );
+  }
+
+  const binding = { name, kind, descriptor };
+  lexicalBindings.set(name, binding);
+  if (bindings) bindings.push(binding);
+};
+
+const assertLexicalBindingAvailable = (lexicalBindings, name) => {
+  if (lexicalBindings.has(name)) {
+    throw new SyntaxError(
+      `Identifier '${name}' has already been declared.`,
+    );
+  }
 };
 
 const createTrackedRuntime = (cleanup) => {
@@ -98,12 +168,21 @@ export const evaluateCodeAsync = async (
     cdnFallback = true,
     cleanup = null,
     importBindings = null,
+    constBindings = null,
+    letBindings = null,
   } = {},
   scope,
 ) => {
   const validScope = scope || Object.create(null);
   const cellCleanup = cleanup || [];
-  const defineConst = (name, getValue) =>
+  let lexicalBindings = lexicalBindingsByScope.get(validScope);
+  if (!lexicalBindings) {
+    lexicalBindings = new Map();
+    lexicalBindingsByScope.set(validScope, lexicalBindings);
+  }
+
+  const defineConst = (name, getValue) => {
+    assertLexicalBindingAvailable(lexicalBindings, name);
     Object.defineProperty(validScope, name, {
       configurable: true,
       enumerable: true,
@@ -114,21 +193,38 @@ export const evaluateCodeAsync = async (
         );
       },
     });
+    registerLexicalBinding(
+      validScope,
+      lexicalBindings,
+      constBindings,
+      name,
+      "const",
+      Object.getOwnPropertyDescriptor(validScope, name),
+    );
+  };
+  const defineLet = (name, value) => {
+    assertLexicalBindingAvailable(lexicalBindings, name);
+    Object.defineProperty(validScope, name, {
+      configurable: true,
+      enumerable: true,
+      writable: true,
+      value,
+    });
+    registerLexicalBinding(
+      validScope,
+      lexicalBindings,
+      letBindings,
+      name,
+      "let",
+      Object.getOwnPropertyDescriptor(validScope, name),
+    );
+  };
 
   validScope.console = Console;
   runCleanup(cellCleanup);
-  if (importBindings) {
-    for (const { name, descriptor } of importBindings.splice(0)) {
-      if (
-        descriptorsMatch(
-          descriptor,
-          Object.getOwnPropertyDescriptor(validScope, name),
-        )
-      ) {
-        delete validScope[name];
-      }
-    }
-  }
+  clearBindings(validScope, importBindings);
+  clearLexicalBindings(validScope, constBindings, lexicalBindings);
+  clearLexicalBindings(validScope, letBindings, lexicalBindings);
 
   const context = {
     TARGET,
@@ -193,6 +289,7 @@ export const evaluateCodeAsync = async (
     "TARGET",
     "__scope__",
     "__defineConst__",
+    "__defineLet__",
     "setInterval",
     "setTimeout",
     "requestAnimationFrame",
@@ -225,6 +322,7 @@ export const evaluateCodeAsync = async (
         TARGET,
         validScope,
         defineConst,
+        defineLet,
         runtimeGlobals.setInterval,
         runtimeGlobals.setTimeout,
         runtimeGlobals.requestAnimationFrame,

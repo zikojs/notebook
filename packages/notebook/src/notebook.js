@@ -379,6 +379,8 @@ export class UINotebook extends UIElement {
 
         cellData._cleanup ||= [];
         cellData._importBindings ||= [];
+        cellData._constBindings ||= [];
+        cellData._letBindings ||= [];
         app._cleanupCell(cellData);
         cellData._outputRef.replaceChildren();
 
@@ -397,6 +399,8 @@ export class UINotebook extends UIElement {
               runtime: cellData.runtime,
               cleanup: cellData._cleanup,
               importBindings: cellData._importBindings,
+              constBindings: cellData._constBindings,
+              letBindings: cellData._letBindings,
             },
             scope
           );
