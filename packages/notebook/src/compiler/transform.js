@@ -18,6 +18,7 @@ export const transformImportsAndScope = async (
     plugins = [],
     resolverEndpoint,
     importScopeIdentifier = "__scope__",
+    importBindings = null,
   } = {},
 ) => {
   try {
@@ -38,6 +39,12 @@ export const transformImportsAndScope = async (
 
     for (const node of ast.body) {
       if (node.type === "ImportDeclaration") {
+        if (importBindings) {
+          for (const specifier of node.specifiers) {
+            importBindings.push(specifier.local.name);
+          }
+        }
+
         modifications.push({
           start: node.start,
           end: node.end,

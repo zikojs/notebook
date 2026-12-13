@@ -68,6 +68,46 @@ export const rewriteVariableDeclaration = (
       return;
     }
 
+    if (node.kind === "let") {
+      if (decl.id.type === "Identifier") {
+        replacementCode +=
+          `__defineLet__(${JSON.stringify(decl.id.name)}, ` +
+          `${initCode});\n`;
+        return;
+      }
+
+      const tempVar = `__destruct_let_${decl.start}`;
+      replacementCode +=
+        `(() => { const ${tempVar} = ${initCode}; `;
+
+      if (decl.id.type === "ObjectPattern") {
+        decl.id.properties.forEach((prop) => {
+          if (prop.value && prop.value.type === "Identifier") {
+            const localName = prop.value.name;
+            const keyName =
+              prop.key.type === "Identifier"
+                ? prop.key.name
+                : prop.key.value;
+
+            replacementCode +=
+              `__defineLet__(${JSON.stringify(localName)}, ` +
+              `${tempVar}[${JSON.stringify(keyName)}]); `;
+          }
+        });
+      } else if (decl.id.type === "ArrayPattern") {
+        decl.id.elements.forEach((elem, index) => {
+          if (elem && elem.type === "Identifier") {
+            replacementCode +=
+              `__defineLet__(${JSON.stringify(elem.name)}, ` +
+              `${tempVar}[${index}]); `;
+          }
+        });
+      }
+
+      replacementCode += `})();\n`;
+      return;
+    }
+
     if (decl.id.type === "Identifier") {
       const varName = decl.id.name;
 
