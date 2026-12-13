@@ -353,6 +353,20 @@
   word-break: break-word;
 }
 
+.ziko-notebook .pyodide-output {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+
+.ziko-notebook .pyodide-output-note {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.ziko-notebook .pyodide-output-stderr {
+  color: var(--error-color);
+}
+
 
 
 /* --- MOBILE --- */

@@ -3,6 +3,7 @@ import { reactPlugin } from '@zikojs/notebook-runtime-react'
 import { sveltePlugin } from '@zikojs/notebook-runtime-svelte'
 import { preactPlugin } from '@zikojs/notebook-runtime-preact'
 import { vuePlugin } from '@zikojs/notebook-runtime-vue'
+import { pyodidePlugin } from '@zikojs/notebook-runtime-pyodide'
 
 import rehypeMindElixir from 'rehype-mind-elixir'
 import rehypeMermaid from 'rehype-mermaid'
@@ -54,6 +55,14 @@ const [state, setState] = useState('kkkk')
 tags.p(state)
 setState(tags.h1('kkkk'))
 setState(tags.h1('kkkkLL'))`
+  },
+  {
+    runtime: 'pyodide',
+    code: `import math
+radius = 5
+area = math.pi * radius ** 2
+print(f"Circle area: {area:.2f}")
+area`
   },
   {
     runtime : 'svelte',
@@ -155,7 +164,8 @@ const notebookApp = new UINotebook({
     reactPlugin(),
     sveltePlugin(),
     preactPlugin(),
-    vuePlugin()
+    vuePlugin(),
+    pyodidePlugin(),
   ],
   rehypePlugins : [rehypeMermaid, rehypeMindElixir]
   

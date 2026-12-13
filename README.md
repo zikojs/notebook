@@ -20,6 +20,7 @@ A modular, extensible notebook ecosystem for interactive code cells, Markdown, a
 - [`@zikojs/notebook-runtime-react`](https://www.npmjs.com/package/@zikojs/notebook-runtime-react) : React runtime support.
 - [`@zikojs/notebook-runtime-svelte`](https://www.npmjs.com/package/@zikojs/notebook-runtime-svelte) : Svelte runtime support.
 - [`@zikojs/notebook-runtime-vue`](https://www.npmjs.com/package/@zikojs/notebook-runtime-vue) : Vue runtime support.
+- [`@zikojs/notebook-runtime-pyodide`](https://www.npmjs.com/package/@zikojs/notebook-runtime-pyodide) : Python runtime support powered by Pyodide.
 
 ### Module Resolvers
 
