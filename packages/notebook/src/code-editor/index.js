@@ -306,6 +306,17 @@ export function createCodeEditor(app, cellData, actions) {
         plugin(view);
       }
     });
+
+    if (
+      app.store.get("activeCellId") === cellData.id &&
+      !cellData.readonly
+    ) {
+      focusEditor();
+    }
+  };
+
+  const focusEditor = () => {
+    view?.contentDOM.focus({ preventScroll: true });
   };
 
   return {
@@ -325,7 +336,7 @@ export function createCodeEditor(app, cellData, actions) {
         view.dispatch({
           selection: { anchor: cursor },
         });
-        view.focus();
+        focusEditor();
       });
     },
 
@@ -372,7 +383,7 @@ export function createCodeEditor(app, cellData, actions) {
         }
 
         if (isActive && view && !cellData.readonly) {
-          requestAnimationFrame(() => view.focus());
+          requestAnimationFrame(focusEditor);
         }
       } else if (view) {
         view.destroy();
