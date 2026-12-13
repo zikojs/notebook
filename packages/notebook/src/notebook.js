@@ -378,6 +378,7 @@ export class UINotebook extends UIElement {
         if (!code.trim()) return;
 
         cellData._cleanup ||= [];
+        cellData._importBindings ||= [];
         app._cleanupCell(cellData);
         cellData._outputRef.replaceChildren();
 
@@ -395,6 +396,7 @@ export class UINotebook extends UIElement {
               plugins: app.runtimePlugins,
               runtime: cellData.runtime,
               cleanup: cellData._cleanup,
+              importBindings: cellData._importBindings,
             },
             scope
           );

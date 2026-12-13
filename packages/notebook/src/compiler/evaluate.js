@@ -18,6 +18,19 @@ const runCleanup = (cleanup) => {
   }
 };
 
+const descriptorsMatch = (left, right) => {
+  if (!left || !right) return left === right;
+
+  return (
+    left.configurable === right.configurable &&
+    left.enumerable === right.enumerable &&
+    left.writable === right.writable &&
+    Object.is(left.value, right.value) &&
+    left.get === right.get &&
+    left.set === right.set
+  );
+};
+
 const createTrackedRuntime = (cleanup) => {
   const trackedSetInterval = (...args) => {
     const id = globalThis.setInterval(...args);
@@ -84,6 +97,7 @@ export const evaluateCodeAsync = async (
     runtime = null,
     cdnFallback = true,
     cleanup = null,
+    importBindings = null,
   } = {},
   scope,
 ) => {
@@ -103,6 +117,18 @@ export const evaluateCodeAsync = async (
 
   validScope.console = Console;
   runCleanup(cellCleanup);
+  if (importBindings) {
+    for (const { name, descriptor } of importBindings.splice(0)) {
+      if (
+        descriptorsMatch(
+          descriptor,
+          Object.getOwnPropertyDescriptor(validScope, name),
+        )
+      ) {
+        delete validScope[name];
+      }
+    }
+  }
 
   const context = {
     TARGET,
@@ -146,13 +172,21 @@ export const evaluateCodeAsync = async (
     }
   }
 
+  const currentImportNames = [];
   compiledCode = await transformImportsAndScope(
     compiledCode,
     {
       importMap,
       plugins,
       cdnFallback,
+      importBindings: currentImportNames,
     },
+  );
+  const previousDescriptors = new Map(
+    currentImportNames.map((name) => [
+      name,
+      Object.getOwnPropertyDescriptor(validScope, name),
+    ]),
   );
 
   const runCell = new Function(
@@ -183,17 +217,38 @@ export const evaluateCodeAsync = async (
 
   const runtimeGlobals = createTrackedRuntime(cellCleanup);
 
-  let result = await trackEventListeners(
-    cellCleanup,
-    () => runCell(
-      TARGET,
-      validScope,
-      defineConst,
-      runtimeGlobals.setInterval,
-      runtimeGlobals.setTimeout,
-      runtimeGlobals.requestAnimationFrame,
-    ),
-  );
+  let result;
+  try {
+    result = await trackEventListeners(
+      cellCleanup,
+      () => runCell(
+        TARGET,
+        validScope,
+        defineConst,
+        runtimeGlobals.setInterval,
+        runtimeGlobals.setTimeout,
+        runtimeGlobals.requestAnimationFrame,
+      ),
+    );
+  } finally {
+    if (importBindings) {
+      for (const name of currentImportNames) {
+        const descriptor = Object.getOwnPropertyDescriptor(
+          validScope,
+          name,
+        );
+
+        if (
+          !descriptorsMatch(
+            previousDescriptors.get(name),
+            descriptor,
+          )
+        ) {
+          importBindings.push({ name, descriptor });
+        }
+      }
+    }
+  }
 
   for (const plugin of plugins) {
     if (

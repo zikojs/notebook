@@ -26,6 +26,32 @@ test("imports and declarations are shared between cells", async () => {
   assert.equal(scope.doubled, 84);
 });
 
+test("rerunning a cell removes imports that are no longer declared", async () => {
+  const scope = Object.create(null);
+  const importBindings = [];
+  const importMap = {
+    shared: "data:text/javascript,export const rms = 3; export const mean = 5;",
+  };
+
+  await evaluateCodeAsync(
+    'import { rms } from "shared";',
+    null,
+    { importMap, importBindings },
+    scope,
+  );
+  assert.equal(scope.rms, 3);
+
+  await evaluateCodeAsync(
+    'import { mean } from "shared";',
+    null,
+    { importMap, importBindings },
+    scope,
+  );
+
+  assert.equal("rms" in scope, false);
+  assert.equal(scope.mean, 5);
+});
+
 test("rerunning a cell clears its timers and event listeners", async () => {
   const scope = Object.create(null);
   const cleanup = [];
