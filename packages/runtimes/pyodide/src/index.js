@@ -72,6 +72,54 @@ const appendCapturedOutput = (target, output) => {
   appendOutput(target, "stderr", output.stderr);
 };
 
+const observeAddedElements = () => {
+  const body = document.body;
+  if (!body || typeof MutationObserver !== "function") {
+    return () => [];
+  }
+
+  const addedElements = new Set();
+  const collectAddedElements = (records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node.nodeType === 1) {
+          addedElements.add(node);
+        }
+      }
+    }
+  };
+  const observer = new MutationObserver(collectAddedElements);
+
+  observer.observe(body, { childList: true, subtree: true });
+
+  return () => {
+    collectAddedElements(observer.takeRecords());
+    observer.disconnect();
+
+    return [...addedElements].filter((element) => {
+      for (
+        let parent = element.parentElement;
+        parent;
+        parent = parent.parentElement
+      ) {
+        if (addedElements.has(parent)) return false;
+      }
+
+      return true;
+    });
+  };
+};
+
+const mountCapturedElements = (target, elements) => {
+  if (!target) return;
+
+  for (const element of elements) {
+    if (!target.contains(element)) {
+      target.appendChild(element);
+    }
+  }
+};
+
 const displayResult = (pyodide, result) => {
   if (result === undefined || result === null) return null;
 
@@ -125,6 +173,7 @@ export const pyodidePlugin = ({
         state.activeOutput = output;
 
         let result;
+        let getAddedElements;
         try {
           await pyodide.loadPackagesFromImports(code, {
             messageCallback: (message) => {
@@ -132,18 +181,23 @@ export const pyodidePlugin = ({
             },
             errorCallback: (message) => output.stderr.push(message),
           });
+          getAddedElements = observeAddedElements();
           result = await pyodide.runPythonAsync(code, {
             globals,
             locals: globals,
           });
         } catch (error) {
+          const addedElements = getAddedElements?.() ?? [];
           appendCapturedOutput(TARGET, output);
+          mountCapturedElements(TARGET, addedElements);
           throw error;
         } finally {
           state.activeOutput = null;
         }
 
+        const addedElements = getAddedElements?.() ?? [];
         appendCapturedOutput(TARGET, output);
+        mountCapturedElements(TARGET, addedElements);
 
         const displayedResult = displayResult(pyodide, result);
         if (displayedResult !== null) {
