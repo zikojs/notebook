@@ -34,6 +34,8 @@ import micropip
 await micropip.install("some-package")
 ```
 
+Matplotlib figures created with `plt.show()` are moved into the cell output.
+
 You can provide a different Pyodide release or self-hosted distribution:
 
 ```js
